@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Auth Callback - dev_sorcerer</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 20px; background: #1a1a2e; color: #eee; text-align: center; }
+        h1 { color: #00cc00; }
+        .code { background: #2a2a4e; padding: 20px; border-radius: 8px; margin: 20px 0; font-family: monospace; font-size: 18px; word-break: break-all; user-select: all; color: #00bfff; }
+        .error { color: #ff4444; }
+        button { background: #ff6600; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #ff8833; }
+        .instructions { color: #aaa; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div id="success" style="display:none">
+        <h1>TikTok autorizado com sucesso!</h1>
+        <p>Copia o codigo abaixo e cola no terminal:</p>
+        <div class="code" id="auth-code"></div>
+        <button onclick="copyCode()">Copiar codigo</button>
+        <p class="instructions">Podes fechar esta janela depois de colar o codigo no terminal.</p>
+    </div>
+    <div id="error-div" style="display:none">
+        <h1 class="error">Erro na autorizacao</h1>
+        <p id="error-msg"></p>
+    </div>
+    <div id="loading">
+        <h1>A processar...</h1>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+        const errorDesc = params.get('error_description');
+
+        document.getElementById('loading').style.display = 'none';
+
+        if (code) {
+            document.getElementById('success').style.display = 'block';
+            document.getElementById('auth-code').textContent = code;
+        } else if (error) {
+            document.getElementById('error-div').style.display = 'block';
+            document.getElementById('error-msg').textContent = errorDesc || error;
+        } else {
+            document.getElementById('error-div').style.display = 'block';
+            document.getElementById('error-msg').textContent = 'Nenhum codigo recebido. Tenta novamente.';
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(code).then(() => {
+                document.querySelector('button').textContent = 'Copiado!';
+                document.querySelector('button').style.background = '#00cc00';
+            });
+        }
+    </script>
+</body>
+</html>
